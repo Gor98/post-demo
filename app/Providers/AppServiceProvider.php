@@ -6,10 +6,10 @@ use App\Modules\Auth\Contracts\AuthUserServiceContract;
 use App\Modules\Auth\Models\User;
 use App\Modules\Auth\Observers\UserObserver;
 use App\Modules\Auth\Services\AuthUserService;
-use App\Modules\Booking\Contracts\BookingServiceContract;
-use App\Modules\Booking\Services\BookingService;
-use App\Modules\Resource\Contracts\ResourceServiceContract;
-use App\Modules\Resource\Services\ResourceService;
+use App\Modules\Post\Services\PostService;
+use App\Modules\Comment\Contracts\CommentServiceContract;
+use App\Modules\Comment\Services\CommentService;
+use App\Modules\Post\Contracts\PostServiceContract;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,8 +20,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(AuthUserServiceContract::class, AuthUserService::class);
-        $this->app->bind(ResourceServiceContract::class, ResourceService::class);
-        $this->app->bind(BookingServiceContract::class, BookingService::class);
+        $this->app->bind(CommentServiceContract::class, CommentService::class);
+        $this->app->bind(PostServiceContract::class, PostService::class);
     }
 
     /**

@@ -19,14 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 ->group(base_path('routes/auth.php'));
 
             Route::middleware('api')
-                ->prefix('api/resources')
-                ->name('resources.')
-                ->group(base_path('routes/resource.php'));
+                ->prefix('api/posts')
+                ->name('posts.')
+                ->group(base_path('routes/post.php'));
 
             Route::middleware('api')
-                ->prefix('api/bookings')
-                ->name('bookings.')
-                ->group(base_path('routes/booking.php'));
+                ->prefix('api/comments')
+                ->name('comments.')
+                ->group(base_path('routes/comment.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware) {

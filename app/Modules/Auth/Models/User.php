@@ -2,10 +2,13 @@
 
 namespace App\Modules\Auth\Models;
 
-use App\Modules\Product\Models\Product;
+use App\Modules\Comment\Models\Comment;
+use App\Modules\Post\Models\Post;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -39,22 +42,32 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    protected $casts = [
+        'email_verified_at' => 'date',
+    ];
+
+    public function setPasswordAttribute($password)
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        $this->attributes['password'] = Hash::needsRehash($password)
+            ? Hash::make($password)
+            : $password;
     }
 
-    public function favorites()
+
+    /**
+     * @return HasMany
+     */
+    public function posts():HasMany
     {
-        return $this->belongsToMany(Product::class, 'favorites')->withTimestamps();
+        return $this->hasMany(Post::class);
+    }
+
+    /**
+     * @return HasMany
+     */
+    public function comments() :HasMany
+    {
+        return $this->hasMany(Comment::class);
     }
 }
 

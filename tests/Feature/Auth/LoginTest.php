@@ -22,7 +22,7 @@ class LoginTest extends TestCase
     public function testLoginSuccess()
     {
         $user = User::factory()->create();
-        $response = $this->postJson(route('auth.login', ['email' => $user->email, 'password' => 'Secret123!']));
+        $response = $this->postJson(route('auth.login', ['email' => $user->email, 'password' => 'secret']));
         $response->assertStatus(Response::HTTP_OK);
     }
 

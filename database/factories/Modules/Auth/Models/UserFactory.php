@@ -4,6 +4,7 @@ namespace Database\Factories\Modules\Auth\Models;
 
 use App\Modules\Auth\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Class UserFactory
@@ -28,7 +29,7 @@ class UserFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'email' => $this->faker->unique()->safeEmail(),
-            'password' => 'Secret123!'
+            'password' => Hash::make('secret'),
         ];
     }
 
